@@ -69,5 +69,3 @@ Set `RUN_MODELS=1` to also test the app with the real models.
 ## Credits
 
 Models: [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) and [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), both under the Apache 2.0 license.
-
-Built with AI assistance from Claude.
