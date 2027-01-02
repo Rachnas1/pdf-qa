@@ -24,8 +24,9 @@ This pattern is called retrieval-augmented generation, or RAG. A keyword search 
 | Method | Same words as the document | Different words |
 |---|---|---|
 | Keywords (BM25) | 8 of 8 | 3 of 8 |
+| Meaning (MiniLM + FAISS) | 8 of 8 | 6 of 8 |
 
-Keyword search fails when the question uses other words, such as "fine" for "late charge". That is the gap semantic search is meant to close. The script measures semantic search too, and the automated tests on GitHub run it with the real model.
+Keyword search fails when the question uses other words, such as "fine" for "late charge". Semantic search closes part of that gap.
 
 This is a small check on one short document, not a full benchmark.
 
@@ -35,11 +36,13 @@ This is a small check on one short document, not a full benchmark.
 
 | Method | Ranked first | In the top 5 | MRR@10 |
 |---|---|---|---|
-| Keywords (BM25) | 76.7% | 92.3% (95% interval: 90.6% to 93.9%) | 0.832 |
+| Keywords (BM25) | 76.7% | 92.3% (90.6% to 93.9%) | 0.832 |
+| Meaning (MiniLM + FAISS) | 63.6% | 86.4% (84.2% to 88.7%) | 0.734 |
+| Both, merged by rank | 74.1% | 92.7% (91.0% to 94.3%) | 0.824 |
 
-Keywords look much stronger here than on the handbook. One reason is that SQuAD's writers could see the paragraph while writing, so they often reused its words.
+The ranges are 95% intervals. Keyword search beats semantic search here, the opposite of the handbook result. One likely reason is that SQuAD's writers could see the paragraph while writing, so they often reused its words. Merging both methods gives no clear gain over keywords alone.
 
-The script also scores semantic search, and both methods merged with reciprocal rank fusion. The tests on GitHub print those scores, and fail if keyword search drops below 90% in the top 5.
+The two rankings are merged with reciprocal rank fusion. The app does not use the merged search yet. The tests on GitHub repeat this benchmark, and fail if keyword search drops below 90% in the top 5.
 
 ## Run it
 
