@@ -76,3 +76,21 @@ class KeywordIndex:
         words = set(important_words(question))
         scored = [(self._score(words, i), p) for i, p in enumerate(self.passages)]
         return sorted((s for s in scored if s[0] > 0), key=lambda s: s[0], reverse=True)[:top]
+
+
+class HybridIndex:
+    """Merge several rankings with reciprocal rank fusion.
+
+    BM25 scores and cosine similarities are on different scales, so only the
+    positions are used. 60 is the constant from the original RRF paper.
+    """
+
+    def __init__(self, indexes, k=60, depth=50):
+        self.indexes, self.k, self.depth = indexes, k, depth
+
+    def search(self, question, top=3):
+        scores = Counter()
+        for index in self.indexes:
+            for rank, (_, passage) in enumerate(index.search(question, top=self.depth), start=1):
+                scores[passage] += 1 / (self.k + rank)
+        return [(score, passage) for passage, score in scores.most_common(top)]

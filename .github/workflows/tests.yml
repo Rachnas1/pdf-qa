@@ -25,3 +25,5 @@ jobs:
           RUN_MODELS: "1"
       - name: Compare search methods
         run: python evaluate.py
+      - name: Benchmark on SQuAD
+        run: python benchmark.py --min-hit5 0.90

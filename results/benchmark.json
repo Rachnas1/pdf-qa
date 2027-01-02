@@ -1,0 +1,16 @@
+{
+  "questions": 1000,
+  "passages": 2067,
+  "methods": {
+    "Keywords": {
+      "hit@1": 0.767,
+      "hit@5": 0.923,
+      "mrr@10": 0.832,
+      "hit@5_95%": [
+        0.906,
+        0.939
+      ],
+      "ms_per_question": 2.6
+    }
+  }
+}
